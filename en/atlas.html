@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=3dc6c3b31f">
+<link rel="stylesheet" href="../assets/site.css?v=af6d4ab41f">
 
-<link rel="stylesheet" href="../assets/atlas.css?v=3dc6c3b31f">
+<link rel="stylesheet" href="../assets/atlas.css?v=af6d4ab41f">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1306,13 +1306,13 @@
 </div>
 </details>
 
-<details class="atlas-tool" id="tool-search_bce_iem" data-search="search_bce_iem search individual excel tables in the bce's latest iem bulletin. search individual excel tables in the bce's latest iem bulletin. use this for detailed bce tables not conveniently available through search_indicadores_bce/bcedata: trade by country, debt, public finance by government level, oil, gdp breakdowns, and more. it lists tables from the current monthly bulletin; use get_bce_iem_table with a returned table_id to inspect one official xlsx file. set historico=true (or provide desde_anio/hasta_anio) to search across all matching monthly bulletin pages; this is slower on the first call because the archive pages must be read. set guardar_catalogo=true to persist the complete catalog assembled by this search under iem_catalog_dir (or data/iem_catalog_snapshots by default). pagination still keeps the mcp response bounded. set hash_archivos=true for an operator-style sha-256 audit of the discovered xlsx files. this downloads complete files, so it is deliberately opt-in and bounded by max_hash_archivos. query free text matched against table titles and sections (accent-insensitive). empty lists every table. limit max tables returned (default 20). offset pagination offset over the matched set. historico also search past monthly bulletins, not just the latest. desde_anio earliest bulletin year to search (implies historico). hasta_anio latest bulletin year to search (implies historico). guardar_catalogo save the full assembled catalog under iem_catalog_dir. hash_archivos download each discovered xlsx and report its sha-256 (operator audit; slow). max_hash_archivos cap on files hashed when hash_archivos is set. format output format: `text` (default) or `json`.">
+<details class="atlas-tool" id="tool-search_bce_iem" data-search="search_bce_iem search individual excel tables in the bce's latest iem bulletin. search individual excel tables in the bce's latest iem bulletin. use this for detailed bce tables not conveniently available through search_indicadores_bce/bcedata: trade by country, debt, public finance by government level, oil, gdp breakdowns, and more. it lists tables from the current monthly bulletin; use get_bce_iem_table with a returned table_id to inspect one official xlsx file. set historico=true (or provide desde_anio/hasta_anio) to search across all matching monthly bulletin pages; this is slower on the first call because the archive pages must be read. each call reads at most the 120 newest bulletins of the range (60 without years). query free text matched against table titles and sections (accent-insensitive). empty lists every table. limit max tables returned (default 20). offset pagination offset over the matched set. historico also search past monthly bulletins, not just the latest. desde_anio earliest bulletin year to search (implies historico). hasta_anio latest bulletin year to search (implies historico). format output format: `text` (default) or `json`.">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">search_bce_iem</code>
 <span class="atlas-tool-desc">Search individual Excel tables in the BCE&#39;s latest IEM bulletin.</span>
 </summary>
 <div class="atlas-tool-body">
-<p class="atlas-tool-long">Search individual Excel tables in the BCE&#39;s latest IEM bulletin. Use this for detailed BCE tables not conveniently available through search_indicadores_bce/BCEData: trade by country, debt, public finance by government level, oil, GDP breakdowns, and more. It lists tables from the current monthly bulletin; use get_bce_iem_table with a returned table_id to inspect one official XLSX file. Set historico=true (or provide desde_anio/hasta_anio) to search across all matching monthly bulletin pages; this is slower on the first call because the archive pages must be read. Set guardar_catalogo=true to persist the complete catalog assembled by this search under IEM_CATALOG_DIR (or data/iem_catalog_snapshots by default). Pagination still keeps the MCP response bounded. Set hash_archivos=true for an operator-style SHA-256 audit of the discovered XLSX files. This downloads complete files, so it is deliberately opt-in and bounded by max_hash_archivos.</p>
+<p class="atlas-tool-long">Search individual Excel tables in the BCE&#39;s latest IEM bulletin. Use this for detailed BCE tables not conveniently available through search_indicadores_bce/BCEData: trade by country, debt, public finance by government level, oil, GDP breakdowns, and more. It lists tables from the current monthly bulletin; use get_bce_iem_table with a returned table_id to inspect one official XLSX file. Set historico=true (or provide desde_anio/hasta_anio) to search across all matching monthly bulletin pages; this is slower on the first call because the archive pages must be read. Each call reads at most the 120 newest bulletins of the range (60 without years).</p>
 
 <table class="atlas-params">
 <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
@@ -1329,12 +1329,6 @@
 <tr><td><code>desde_anio</code></td><td><code>int</code></td><td><code>0</code></td><td>Earliest bulletin year to search (implies historico).</td></tr>
 
 <tr><td><code>hasta_anio</code></td><td><code>int</code></td><td><code>0</code></td><td>Latest bulletin year to search (implies historico).</td></tr>
-
-<tr><td><code>guardar_catalogo</code></td><td><code>bool</code></td><td><code>False</code></td><td>Save the full assembled catalog under IEM_CATALOG_DIR.</td></tr>
-
-<tr><td><code>hash_archivos</code></td><td><code>bool</code></td><td><code>False</code></td><td>Download each discovered XLSX and report its SHA-256 (operator audit; slow).</td></tr>
-
-<tr><td><code>max_hash_archivos</code></td><td><code>int</code></td><td><code>5000</code></td><td>Cap on files hashed when hash_archivos is set.</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Output format: `text` (default) or `json`.</td></tr>
 
@@ -3036,7 +3030,7 @@ window.SITE_ROOT = "";
 window.COPY_LABEL_COPIED = "Copied!";
 window.SITE_SEARCH_EMPTY_LABEL = "No results.";
 </script>
-<script src="../assets/site.js?v=3dc6c3b31f"></script>
+<script src="../assets/site.js?v=af6d4ab41f"></script>
 
 <script>
 (function () {

@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3dc6c3b31f">
-<link rel="stylesheet" href="assets/home.css?v=3dc6c3b31f">
+<link rel="stylesheet" href="assets/site.css?v=af6d4ab41f">
+<link rel="stylesheet" href="assets/home.css?v=af6d4ab41f">
 
 </head>
 <body>
@@ -577,7 +577,9 @@ Verifica que el servidor responda antes de darlo por terminado.</code></pre>
 
 <div class="panel" id="http-docker-pane" role="tabpanel" aria-labelledby="http-docker-tab">
 <p class="note">Para clientes remotos o despliegues propios. Docker exige un token (<code>MCP_AUTH_TOKEN</code>); el endpoint queda en <code>http://localhost:8000/mcp</code>. Sin Docker, <code>uv run</code> lo levanta en el mismo puerto.</p>
-<div class="code-block"><button type="button" class="copy-btn" onclick="copyCode(this)">Copiar</button><pre><code>MCP_AUTH_TOKEN="$(openssl rand -hex 32)" docker compose up -d
+<div class="code-block"><button type="button" class="copy-btn" onclick="copyCode(this)">Copiar</button><pre><code>export MCP_AUTH_TOKEN="$(openssl rand -hex 32)"
+echo "$MCP_AUTH_TOKEN"  # guárdalo: va en tu cliente
+docker compose up -d
 # o, sin Docker:
 uv sync &amp;&amp; uv run python main.py --transport http --port 8000</code></pre></div>
 <p class="alt-label">Comprueba que responde</p>
@@ -605,8 +607,8 @@ uv sync &amp;&amp; uv run python main.py --transport http --port 8000</code></pr
 
 <div class="more-client" id="chatgpt-pane">
 <h3>ChatGPT</h3>
-<p class="client-intro">*Disponible para planes pagos (Plus, Pro, Team, Enterprise).*</p>
-<ol class="client-steps"><li>Ve a <code>Settings</code> > <code>Apps and connectors</code></li><li>Abre <code>Advanced settings</code> y habilita <strong>Developer mode</strong></li><li>En <code>Settings</code> > <code>Connectors</code> > <code>Browse connectors</code>, haz clic en <strong>Add a new connector</strong></li><li>Configura la URL: <code>http://localhost:8000/mcp</code></li></ol>
+<p class="client-intro">Disponible para planes pagos (Plus, Pro, Team, Enterprise). ChatGPT se conecta desde sus propios servidores: necesita una URL HTTPS pública de un servidor tuyo, no <code>localhost</code>, y solo acepta OAuth o ninguna autenticación.</p>
+<ol class="client-steps"><li>Ve a <code>Settings</code> > <code>Apps and connectors</code></li><li>Abre <code>Advanced settings</code> y habilita <strong>Developer mode</strong></li><li>En <code>Settings</code> > <code>Connectors</code> > <code>Browse connectors</code>, haz clic en <strong>Add a new connector</strong></li><li>Configura la URL pública: <code>https://tu-servidor.example/mcp</code></li></ol>
 
 </div>
 
@@ -632,8 +634,8 @@ uv sync &amp;&amp; uv run python main.py --transport http --port 8000</code></pr
 
 <div class="more-client" id="le-chat-pane">
 <h3>Le Chat (Mistral)</h3>
-
-<ol class="client-steps"><li>Ve a <code>Intelligence</code> > <code>Connectors</code></li><li><code>Add connector</code> > <code>Custom MCP Connector</code></li><li>Nombre: "Ecuador Datos" / URL: <code>http://localhost:8000/mcp</code></li></ol>
+<p class="client-intro">Se conecta desde la nube: necesita una URL HTTPS pública de un servidor tuyo, no <code>localhost</code>.</p>
+<ol class="client-steps"><li>Ve a <code>Intelligence</code> > <code>Connectors</code></li><li><code>Add connector</code> > <code>Custom MCP Connector</code></li><li>Nombre: "Ecuador Datos" / URL: <code>https://tu-servidor.example/mcp</code></li></ol>
 
 </div>
 
@@ -653,8 +655,8 @@ uv sync &amp;&amp; uv run python main.py --transport http --port 8000</code></pr
 
 <div class="more-client" id="huggingchat-pane">
 <h3>HuggingChat</h3>
-
-<ol class="client-steps"><li>En el chat, haz clic en el ícono <code>+</code> > <code>MCP Servers</code> > <code>Manage MCP Servers</code></li><li><code>Add Server</code> con nombre "Ecuador Datos" y URL <code>http://localhost:8000/mcp</code></li></ol>
+<p class="client-intro">Se conecta desde la nube: necesita una URL HTTPS pública de un servidor tuyo, no <code>localhost</code>.</p>
+<ol class="client-steps"><li>En el chat, haz clic en el ícono <code>+</code> > <code>MCP Servers</code> > <code>Manage MCP Servers</code></li><li><code>Add Server</code> con nombre "Ecuador Datos" y URL <code>https://tu-servidor.example/mcp</code></li></ol>
 
 </div>
 
@@ -753,7 +755,7 @@ window.SITE_ROOT = "";
 window.COPY_LABEL_COPIED = "¡Copiado!";
 window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
 </script>
-<script src="assets/site.js?v=3dc6c3b31f"></script>
-<script src="assets/home.js?v=3dc6c3b31f"></script>
+<script src="assets/site.js?v=af6d4ab41f"></script>
+<script src="assets/home.js?v=af6d4ab41f"></script>
 </body>
 </html>

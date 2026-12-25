@@ -22,9 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=3dc6c3b31f">
+<link rel="stylesheet" href="assets/site.css?v=af6d4ab41f">
 
-<link rel="stylesheet" href="assets/atlas.css?v=3dc6c3b31f">
+<link rel="stylesheet" href="assets/atlas.css?v=af6d4ab41f">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -1306,13 +1306,13 @@
 </div>
 </details>
 
-<details class="atlas-tool" id="tool-search_bce_iem" data-search="search_bce_iem busca tablas individuales de excel en el último boletín iem del bce. busca tablas individuales de excel en el último boletín iem del bce. úsalo para tablas detalladas del bce que no están disponibles fácilmente vía search_indicadores_bce/bcedata: comercio por país, deuda, finanzas públicas por nivel de gobierno, petróleo, desagregaciones del pib, y más. lista las tablas del boletín mensual vigente; usa get_bce_iem_table con un table_id devuelto para inspeccionar un archivo xlsx oficial. usa historico=true (o indica desde_anio/hasta_anio) para buscar en todas las páginas de boletines mensuales que coincidan; esto es más lento en la primera llamada porque hay que leer las páginas del archivo histórico. usa guardar_catalogo=true para persistir el catálogo completo armado por esta búsqueda en iem_catalog_dir (o data/iem_catalog_snapshots por defecto). la paginación sigue acotando la respuesta del mcp. usa hash_archivos=true para una auditoría sha-256 tipo operador de los archivos xlsx descubiertos. esto descarga los archivos completos, así que es deliberadamente opt-in y está acotado por max_hash_archivos. query texto libre que se busca, sin distinguir tildes, en títulos y secciones de las tablas. vacío lista todas. limit máximo de tablas devueltas (default 20). offset desplazamiento de paginación sobre las tablas encontradas. historico busca también en boletines mensuales pasados, no solo en el último. desde_anio primer año de boletín a buscar (implica historico). hasta_anio último año de boletín a buscar (implica historico). guardar_catalogo guarda el catálogo completo en iem_catalog_dir. hash_archivos descarga cada xlsx descubierto e informa su sha-256 (auditoría de operador; lento). max_hash_archivos tope de archivos a los que se calcula el hash cuando hash_archivos está activo. format formato de salida: `text` (default) o `json`.">
+<details class="atlas-tool" id="tool-search_bce_iem" data-search="search_bce_iem busca tablas individuales de excel en el último boletín iem del bce. busca tablas individuales de excel en el último boletín iem del bce. úsalo para tablas detalladas del bce que no están disponibles fácilmente vía search_indicadores_bce/bcedata: comercio por país, deuda, finanzas públicas por nivel de gobierno, petróleo, desagregaciones del pib, y más. lista las tablas del boletín mensual vigente; usa get_bce_iem_table con un table_id devuelto para inspeccionar un archivo xlsx oficial. usa historico=true (o indica desde_anio/hasta_anio) para buscar en todas las páginas de boletines mensuales que coincidan; esto es más lento en la primera llamada porque hay que leer las páginas del archivo histórico. cada llamada lee como máximo los 120 boletines más recientes del rango (60 sin años). query texto libre que se busca, sin distinguir tildes, en títulos y secciones de las tablas. vacío lista todas. limit máximo de tablas devueltas (default 20). offset desplazamiento de paginación sobre las tablas encontradas. historico busca también en boletines mensuales pasados, no solo en el último. desde_anio primer año de boletín a buscar (implica historico). hasta_anio último año de boletín a buscar (implica historico). format formato de salida: `text` (default) o `json`.">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">search_bce_iem</code>
 <span class="atlas-tool-desc">Busca tablas individuales de Excel en el último boletín IEM del BCE.</span>
 </summary>
 <div class="atlas-tool-body">
-<p class="atlas-tool-long">Busca tablas individuales de Excel en el último boletín IEM del BCE. Úsalo para tablas detalladas del BCE que no están disponibles fácilmente vía search_indicadores_bce/BCEData: comercio por país, deuda, finanzas públicas por nivel de gobierno, petróleo, desagregaciones del PIB, y más. Lista las tablas del boletín mensual vigente; usa get_bce_iem_table con un table_id devuelto para inspeccionar un archivo XLSX oficial. Usa historico=true (o indica desde_anio/hasta_anio) para buscar en todas las páginas de boletines mensuales que coincidan; esto es más lento en la primera llamada porque hay que leer las páginas del archivo histórico. Usa guardar_catalogo=true para persistir el catálogo completo armado por esta búsqueda en IEM_CATALOG_DIR (o data/iem_catalog_snapshots por defecto). La paginación sigue acotando la respuesta del MCP. Usa hash_archivos=true para una auditoría SHA-256 tipo operador de los archivos XLSX descubiertos. Esto descarga los archivos completos, así que es deliberadamente opt-in y está acotado por max_hash_archivos.</p>
+<p class="atlas-tool-long">Busca tablas individuales de Excel en el último boletín IEM del BCE. Úsalo para tablas detalladas del BCE que no están disponibles fácilmente vía search_indicadores_bce/BCEData: comercio por país, deuda, finanzas públicas por nivel de gobierno, petróleo, desagregaciones del PIB, y más. Lista las tablas del boletín mensual vigente; usa get_bce_iem_table con un table_id devuelto para inspeccionar un archivo XLSX oficial. Usa historico=true (o indica desde_anio/hasta_anio) para buscar en todas las páginas de boletines mensuales que coincidan; esto es más lento en la primera llamada porque hay que leer las páginas del archivo histórico. Cada llamada lee como máximo los 120 boletines más recientes del rango (60 sin años).</p>
 
 <table class="atlas-params">
 <thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
@@ -1329,12 +1329,6 @@
 <tr><td><code>desde_anio</code></td><td><code>int</code></td><td><code>0</code></td><td>Primer año de boletín a buscar (implica historico).</td></tr>
 
 <tr><td><code>hasta_anio</code></td><td><code>int</code></td><td><code>0</code></td><td>Último año de boletín a buscar (implica historico).</td></tr>
-
-<tr><td><code>guardar_catalogo</code></td><td><code>bool</code></td><td><code>False</code></td><td>Guarda el catálogo completo en IEM_CATALOG_DIR.</td></tr>
-
-<tr><td><code>hash_archivos</code></td><td><code>bool</code></td><td><code>False</code></td><td>Descarga cada XLSX descubierto e informa su SHA-256 (auditoría de operador; lento).</td></tr>
-
-<tr><td><code>max_hash_archivos</code></td><td><code>int</code></td><td><code>5000</code></td><td>Tope de archivos a los que se calcula el hash cuando hash_archivos está activo.</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Formato de salida: `text` (default) o `json`.</td></tr>
 
@@ -3036,7 +3030,7 @@ window.SITE_ROOT = "";
 window.COPY_LABEL_COPIED = "¡Copiado!";
 window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
 </script>
-<script src="assets/site.js?v=3dc6c3b31f"></script>
+<script src="assets/site.js?v=af6d4ab41f"></script>
 
 <script>
 (function () {
