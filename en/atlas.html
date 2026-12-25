@@ -1080,13 +1080,13 @@
 </div>
 </details>
 
-<details class="atlas-tool" id="tool-search_sgr_sitreps" data-search="search_sgr_sitreps historical archive of sgr adverse-event dossiers (2016-2026). lists sgr's sitrep (&quot;informes de situación&quot;) archive of adverse-event dossiers, 2016-2026. a different source from search_eventos_riesgo, which reads a live arcgis snapshot of current events only. lists about 54 multi-year dossiers — earthquakes, forest-fire seasons, rainy seasons, landslides, volcanic activity — each with a status and its own page. follow up with get_sgr_sitrep_archivos(url). query free text matched (accent-insensitive) against the event's titulo, estado, or descripcion, e.g. &quot;terremoto&quot;, &quot;en curso&quot;, &quot;manabi&quot;. empty returns all events. format text | json">
+<details class="atlas-tool" id="tool-search_sgr_sitreps" data-search="search_sgr_sitreps historical archive of sgr adverse-event dossiers (2016-2026). lists sgr's sitrep (&quot;informes de situación&quot;) archive of adverse-event dossiers, 2016-2026. a different source from search_eventos_riesgo, which reads a live arcgis snapshot of current events only. lists about 57 multi-year dossiers — earthquakes, forest-fire seasons, rainy seasons, landslides, volcanic activity — each with a status and its own page. follow up with get_sgr_sitrep_archivos(url). query free text matched (accent-insensitive) against the event's titulo, estado, or descripcion, e.g. &quot;terremoto&quot;, &quot;en curso&quot;, &quot;manabi&quot;. empty returns all events. format text | json">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">search_sgr_sitreps</code>
 <span class="atlas-tool-desc">Historical archive of SGR adverse-event dossiers (2016-2026).</span>
 </summary>
 <div class="atlas-tool-body">
-<p class="atlas-tool-long">Lists SGR&#39;s SITREP (&#34;Informes de Situación&#34;) archive of adverse-event dossiers, 2016-2026. A different source from search_eventos_riesgo, which reads a live ArcGIS snapshot of current events only. Lists about 54 multi-year dossiers — earthquakes, forest-fire seasons, rainy seasons, landslides, volcanic activity — each with a status and its own page. Follow up with get_sgr_sitrep_archivos(url).</p>
+<p class="atlas-tool-long">Lists SGR&#39;s SITREP (&#34;Informes de Situación&#34;) archive of adverse-event dossiers, 2016-2026. A different source from search_eventos_riesgo, which reads a live ArcGIS snapshot of current events only. Lists about 57 multi-year dossiers — earthquakes, forest-fire seasons, rainy seasons, landslides, volcanic activity — each with a status and its own page. Follow up with get_sgr_sitrep_archivos(url).</p>
 
 <table class="atlas-params">
 <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
@@ -1442,7 +1442,7 @@
 </summary>
 <div class="atlas-category-tools">
 
-<details class="atlas-tool" id="tool-get_inec_estadistica_files" data-search="get_inec_estadistica_files list the direct file links published on one inec statistical topic page. list the direct file links published on one inec statistical topic page. get the url from search_inec_estadisticas. returns technical bulletins, methodology, and historical series as direct pdf/xlsx/csv/zip links — not the file contents. use read_pdf on a .pdf link, or download it yourself for tabular formats. if the page lists no files itself (e.g. endi), files from the linked per-round landing pages are merged in and named in paginas_relacionadas. url a topic url from search_inec_estadisticas's &quot;url&quot; field (must be on ecuadorencifras.gob.ec) year optional reference year; keeps only that year's files (each file carries a &quot;year&quot; parsed from its name or folder) format text | json">
+<details class="atlas-tool" id="tool-get_inec_estadistica_files" data-search="get_inec_estadistica_files list the direct file links published on one inec statistical topic page. list the direct file links published on one inec statistical topic page. get the url from search_inec_estadisticas. returns technical bulletins, methodology, and historical series as direct pdf/xlsx/csv/zip links — not the file contents. use read_pdf on a .pdf link, or download it yourself for tabular formats. if the page lists no files itself (e.g. endi), files from the linked per-round landing pages are merged in and named in paginas_relacionadas. url a topic url from search_inec_estadisticas's &quot;url&quot; field (must be on ecuadorencifras.gob.ec) year optional reference year; keeps the files whose period includes it. each file carries &quot;anio_inicio&quot;/&quot;anio_fin&quot; read from its name, else from its folder (&quot;origen_anio&quot;: &quot;carpeta&quot;, often the publication year), and &quot;year&quot; when it covers one year. &quot;filtro_anio&quot; counts the files left out because their year is unknown or comes from the folder. format text | json">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">get_inec_estadistica_files</code>
 <span class="atlas-tool-desc">List the direct file links published on one INEC statistical topic page.</span>
@@ -1456,7 +1456,7 @@
 
 <tr><td><code>url</code></td><td><code>str</code></td><td><code>required</code></td><td>A topic URL from search_inec_estadisticas&#39;s &#34;url&#34; field (must be on ecuadorencifras.gob.ec)</td></tr>
 
-<tr><td><code>year</code></td><td><code>int | None</code></td><td><code>none</code></td><td>Optional reference year; keeps only that year&#39;s files (each file carries a &#34;year&#34; parsed from its name or folder)</td></tr>
+<tr><td><code>year</code></td><td><code>int | None</code></td><td><code>none</code></td><td>Optional reference year; keeps the files whose period includes it. Each file carries &#34;anio_inicio&#34;/&#34;anio_fin&#34; read from its name, else from its folder (&#34;origen_anio&#34;: &#34;carpeta&#34;, often the publication year), and &#34;year&#34; when it covers one year. &#34;filtro_anio&#34; counts the files left out because their year is unknown or comes from the folder.</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
