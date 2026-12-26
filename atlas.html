@@ -102,13 +102,13 @@
 </summary>
 <div class="atlas-category-tools">
 
-<details class="atlas-tool" id="tool-search_ecuador" data-search="search_ecuador busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos. búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de ecuador. úsalo como primer paso para preguntas amplias. luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo. query términos de búsqueda en español (ej. &quot;salud&quot;, &quot;ruc&quot;, &quot;medicinas&quot;) limit máximo de resultados por sección (default 5, máx. 10) format formato de salida: `text` (default) o `json`.">
+<details class="atlas-tool" id="tool-search_ecuador" data-search="search_ecuador busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos, y dice qué herramienta tiene una cifra. búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de ecuador. úsalo como primer paso para preguntas amplias. luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo. si la pregunta pide una cifra (inflación, empleo, pib, impuestos, compañías), dice primero qué herramienta la tiene y cómo llamarla. query términos de búsqueda en español (ej. &quot;salud&quot;, &quot;ruc&quot;, &quot;medicinas&quot;) limit máximo de resultados por sección (default 5, máx. 10) format formato de salida: `text` (default) o `json`.">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">search_ecuador</code>
-<span class="atlas-tool-desc">Busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos.</span>
+<span class="atlas-tool-desc">Busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos, y dice qué herramienta tiene una cifra.</span>
 </summary>
 <div class="atlas-tool-body">
-<p class="atlas-tool-long">Búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de Ecuador. Úsalo como primer paso para preguntas amplias. Luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo.</p>
+<p class="atlas-tool-long">Búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de Ecuador. Úsalo como primer paso para preguntas amplias. Luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo. Si la pregunta pide una cifra (inflación, empleo, PIB, impuestos, compañías), dice primero qué herramienta la tiene y cómo llamarla.</p>
 
 <table class="atlas-params">
 <thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
@@ -126,10 +126,10 @@
 </div>
 </details>
 
-<details class="atlas-tool" id="tool-lookup_ubicacion" data-search="lookup_ubicacion provincias, cantones y parroquias (código inec, región, población). consulta la geografía dpa de ecuador: provincias, cantones y parroquias (códigos inec). nivel='provincia' | 'canton' | 'parroquia' | 'auto'. para parroquias, filtra con canton= y/o provincia= (recomendado). query nombre o código (ej. &quot;pichincha&quot;, &quot;cuenca&quot;, &quot;tumbaco&quot;, &quot;170150&quot;) region región natural opcional para provincias/cantones provincia filtro opcional por provincia canton filtro opcional por cantón (útil para parroquias) nivel auto | provincia | canton | parroquia format formato de salida: `text` (default) o `json`.">
+<details class="atlas-tool" id="tool-lookup_ubicacion" data-search="lookup_ubicacion provincias, cantones y parroquias (código inec, región; población y viviendas del censo 2022). consulta la geografía dpa de ecuador: provincias, cantones y parroquias (códigos inec). nivel='provincia' | 'canton' | 'parroquia' | 'auto'. para parroquias, filtra con canton= y/o provincia= (recomendado). query nombre o código (ej. &quot;pichincha&quot;, &quot;cuenca&quot;, &quot;tumbaco&quot;, &quot;170150&quot;) region región natural opcional para provincias/cantones provincia filtro opcional por provincia canton filtro opcional por cantón (útil para parroquias) nivel auto | provincia | canton | parroquia format formato de salida: `text` (default) o `json`.">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">lookup_ubicacion</code>
-<span class="atlas-tool-desc">Provincias, cantones y parroquias (código INEC, región, población).</span>
+<span class="atlas-tool-desc">Provincias, cantones y parroquias (código INEC, región; población y viviendas del Censo 2022).</span>
 </summary>
 <div class="atlas-tool-body">
 <p class="atlas-tool-long">Consulta la geografía DPA de Ecuador: provincias, cantones y parroquias (códigos INEC). nivel=&#39;provincia&#39; | &#39;canton&#39; | &#39;parroquia&#39; | &#39;auto&#39;. Para parroquias, filtra con canton= y/o provincia= (recomendado).</p>
@@ -990,13 +990,13 @@
 </div>
 </details>
 
-<details class="atlas-tool" id="tool-get_resumen_compras" data-search="get_resumen_compras resume las compras públicas de un comprador en un año: procesos, monto, tipos de procedimiento, meses y proveedores. resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos ocds del sercop. recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount ocds, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. como comprador es una palabra clave, pueden coincidir varias instituciones (&quot;agua&quot; trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. para el expediente de un proceso usa get_contrato_info. si el operador armó el archivo anual de open contracting, lo usa sin tope de procesos y señala los meses que le faltan. comprador palabra clave del comprador o institución, mínimo 3 caracteres (ej. &quot;municipio de quito&quot;, &quot;iess&quot;). year año de los procesos (2015 en adelante). 0 = año actual. query palabra clave opcional del tema (mínimo 3 caracteres); vacío usa la del comprador. format text | json">
+<details class="atlas-tool" id="tool-get_resumen_compras" data-search="get_resumen_compras resume las compras públicas de un comprador en un año: procesos, monto, tipos de procedimiento, meses y proveedores. resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos ocds del sercop. recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount ocds, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. como comprador es una palabra clave, pueden coincidir varias instituciones (&quot;agua&quot; trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. para el expediente de un proceso usa get_contrato_info. si el operador armó el archivo anual de open contracting, lo usa sin tope de procesos y señala los meses que le faltan. incluye los cinco procesos mayores de cada comprador. comprador palabra clave del comprador o institución, mínimo 3 caracteres (ej. &quot;municipio de quito&quot;, &quot;iess&quot;). year año de los procesos (2015 en adelante). 0 = año actual. query palabra clave opcional del tema (mínimo 3 caracteres). desde primera fecha de los procesos, aaaa-mm-dd, dentro del año. hasta última fecha de los procesos, aaaa-mm-dd, dentro del año. format text | json">
 <summary class="atlas-tool-summary">
 <code class="atlas-tool-name">get_resumen_compras</code>
 <span class="atlas-tool-desc">Resume las compras públicas de un comprador en un año: procesos, monto, tipos de procedimiento, meses y proveedores.</span>
 </summary>
 <div class="atlas-tool-body">
-<p class="atlas-tool-long">Resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos OCDS del SERCOP. Recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount OCDS, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. Como comprador es una palabra clave, pueden coincidir varias instituciones (&#34;agua&#34; trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. Lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. Los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. Para el expediente de un proceso usa get_contrato_info. Si el operador armó el archivo anual de Open Contracting, lo usa sin tope de procesos y señala los meses que le faltan.</p>
+<p class="atlas-tool-long">Resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos OCDS del SERCOP. Recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount OCDS, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. Como comprador es una palabra clave, pueden coincidir varias instituciones (&#34;agua&#34; trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. Lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. Los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. Para el expediente de un proceso usa get_contrato_info. Si el operador armó el archivo anual de Open Contracting, lo usa sin tope de procesos y señala los meses que le faltan. Incluye los cinco procesos mayores de cada comprador.</p>
 
 <table class="atlas-params">
 <thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
@@ -1006,7 +1006,11 @@
 
 <tr><td><code>year</code></td><td><code>int</code></td><td><code>0</code></td><td>Año de los procesos (2015 en adelante). 0 = año actual.</td></tr>
 
-<tr><td><code>query</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Palabra clave opcional del tema (mínimo 3 caracteres); vacío usa la del comprador.</td></tr>
+<tr><td><code>query</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Palabra clave opcional del tema (mínimo 3 caracteres).</td></tr>
+
+<tr><td><code>desde</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Primera fecha de los procesos, AAAA-MM-DD, dentro del año.</td></tr>
+
+<tr><td><code>hasta</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Última fecha de los procesos, AAAA-MM-DD, dentro del año.</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
