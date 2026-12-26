@@ -10,7 +10,7 @@ aceptan `format="json"` además de texto.
 | Tool | Descripción |
 |------|-------------|
 | `search_ecuador` | Busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos. |
-| `lookup_ubicacion` | Provincias, cantones y parroquias (código INEC, región, población). |
+| `lookup_ubicacion` | Provincias, cantones y parroquias (código INEC, región; población y viviendas del Censo 2022 por cantón). |
 
 ## Datos Abiertos
 
@@ -74,7 +74,7 @@ Los tools CKAN genéricos aceptan `source="nacional"` (default), `source="cuenca
 | `get_regulacion_info` | Detalle de una regulación + enlace al PDF. |
 | `search_contratos` | Buscar procedimientos de contratación pública (SERCOP/OCDS). |
 | `get_contrato_info` | Expediente OCDS: comprador, licitación, adjudicaciones, contratos. |
-| `get_resumen_compras` | Resumen de las compras de un comprador en un año: procesos, monto total, por tipo de procedimiento, por mes y principales proveedores (hasta 300 procesos, o el año completo del archivo de Open Contracting si se armó con `scripts/build_sercop_db.py`; marca `parcial` lo que falte). |
+| `get_resumen_compras` | Resumen de las compras de un comprador en un año: procesos, monto total, por tipo de procedimiento, por mes, principales proveedores y procesos mayores, con fechas `desde`/`hasta` (hasta 300 procesos, o el año completo del archivo de Open Contracting si se armó con `scripts/build_sercop_db.py`; marca `parcial` lo que falte). |
 
 ## Riesgos y sismos
 

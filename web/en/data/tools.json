@@ -4,7 +4,7 @@
     "tools": [
       {
         "name": "search_ecuador",
-        "description": "Searches datasets, orgs, procedures, regulations, contracts, and risk events all at once.",
+        "description": "Searches datasets, organizations, procedures, regulations, contracts and risk events at once, and names the tool that holds a figure.",
         "params": [
           {
             "name": "query",
@@ -25,11 +25,11 @@
             "description": "Output format: `text` (default) or `json`."
           }
         ],
-        "long_description": "Unified search across Ecuador open data, trámites, regulations, contracts and risk events. Use this as the first step for broad questions. Then drill down with get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info or search_eventos_riesgo."
+        "long_description": "Unified search across Ecuador open data, trámites, regulations, contracts and risk events. Use this as the first step for broad questions. Then drill down with get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info or search_eventos_riesgo. When the question asks for a figure (inflation, jobs, GDP, taxes, companies), it first says which tool has it and how to call it."
       },
       {
         "name": "lookup_ubicacion",
-        "description": "Provinces, cantons, and parishes (INEC code, region, population).",
+        "description": "Provinces, cantons and parishes (INEC code, region; 2022 census population and dwellings).",
         "params": [
           {
             "name": "query",
@@ -1014,7 +1014,19 @@
             "name": "query",
             "type": "str",
             "default": "''",
-            "description": "Optional topic keyword (min 3 characters); empty uses the buyer keyword."
+            "description": "Optional topic keyword (min 3 characters)."
+          },
+          {
+            "name": "desde",
+            "type": "str",
+            "default": "''",
+            "description": "First process date, YYYY-MM-DD, inside the year."
+          },
+          {
+            "name": "hasta",
+            "type": "str",
+            "default": "''",
+            "description": "Last process date, YYYY-MM-DD, inside the year."
           },
           {
             "name": "format",
@@ -1023,7 +1035,7 @@
             "description": "text | json"
           }
         ],
-        "long_description": "Summarizes the public procurement of one buyer (institution) in a year, from SERCOP's OCDS open data. It pages through the same search search_contratos uses, filtered by buyer, and totals what it reads: number of processes, total amount (the OCDS amount, awarded or estimated value) and budget, by procedure type, by month and by supplier, with first and last dates. The buyer is a keyword, so several institutions can match (\"agua\" brings every water utility): each is summarized separately, largest amount first, top 10. Reads up to 300 processes (30 pages); past that the summary is marked partial with total_en_fuente. Processes without an amount are counted but add nothing (procesos_con_monto), and a page that fails is listed in paginas_fallidas. For one process's full record use get_contrato_info. If the operator built Open Contracting's yearly file, it is used with no process cap and the months it lacks are named."
+        "long_description": "Summarizes the public procurement of one buyer (institution) in a year, from SERCOP's OCDS open data. It pages through the same search search_contratos uses, filtered by buyer, and totals what it reads: number of processes, total amount (the OCDS amount, awarded or estimated value) and budget, by procedure type, by month and by supplier, with first and last dates. The buyer is a keyword, so several institutions can match (\"agua\" brings every water utility): each is summarized separately, largest amount first, top 10. Reads up to 300 processes (30 pages); past that the summary is marked partial with total_en_fuente. Processes without an amount are counted but add nothing (procesos_con_monto), and a page that fails is listed in paginas_fallidas. For one process's full record use get_contrato_info. If the operator built Open Contracting's yearly file, it is used with no process cap and the months it lacks are named. Includes each buyer's five largest processes."
       }
     ]
   },

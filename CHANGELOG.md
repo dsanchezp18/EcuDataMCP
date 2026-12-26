@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Questions the benchmark showed we missed** (2026-12-26)
+  - `search_ecuador` starts with `herramientas_sugeridas`: the tools that hold the figure
+    asked for, with the call to make (`helpers/guia.py`).
+  - A misspelled parameter is now an error that lists the valid ones. It used to be
+    dropped: `search_sismos(min_magnitud=5)` returned every earthquake.
+  - `get_resumen_compras` and `search_contratos` search IESS, EPMAPS, EPMMOP and CELEC by
+    their registered name: 1,798 processes for the IESS in 2025 instead of 58.
+    `get_resumen_compras` also takes `desde`/`hasta` and lists the five largest processes,
+    and hosted copies offer it once a yearly file is installed.
+  - `lookup_ubicacion` gives each canton's population and dwellings from the 2022 census
+    instead of an Esri estimate (Cuenca: 596,101, not 653,894).
+
 - **Bills, budget proforma, fuel prices, basic wage and larger PDFs** (2026-12-26)
   - New tools: `search_proyectos_ley` and `get_proyecto_ley_documentos` (3,639 bills of the
     Asamblea Nacional since 2009, #225), `get_proforma_pge` (state budget proposals
