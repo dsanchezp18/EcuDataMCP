@@ -52,6 +52,9 @@ _DEFAULT_GEO_HOSTS = (
     # loads in under a second from a connection in Ecuador (2026-12-23). Render
     # reaches it (2026-12-25), so routing sends the VM's calls there.
     "epmmop.quito.gob.ec",
+    # Answers from Ecuador; times out on connect from Render and the Bogotá VM
+    # (2026-12-26).
+    "almacenamiento.msp.gob.ec",
 )
 
 
