@@ -1611,17 +1611,29 @@
         "default": "''"
       },
       {
+        "name": "desde",
+        "type": "str",
+        "default": "''"
+      },
+      {
+        "name": "hasta",
+        "type": "str",
+        "default": "''"
+      },
+      {
         "name": "format",
         "type": "Literal['text', 'json']",
         "default": "'text'"
       }
     ],
-    "description": "Summarize one buyer's SERCOP procurement in a year: process count, total amount, by procedure type, by month and top suppliers. Reads up to 300 processes, or a prebuilt yearly file if installed; says when partial.",
-    "summary": "Summarize the public procurement of one buyer (institution) in a year, from SERCOP's OCDS open data. Pages through the same search search_contratos uses, filtered by buyer, and totals what it reads: number of processes, total amount (the OCDS `amount`, awarded or estimated value) and budget, split by procedure type, by month and by supplier, plus first and last dates. `comprador` is a keyword, so several institutions can match (\"agua\" matches every water utility); each is summarized on its own, largest first, top 10. Limits: reads at most 300 processes (30 pages); past that the summary is marked `parcial` with `total_en_fuente`. SERCOP returns a different sample of rows for the same page on every call, so the pages are swept repeatedly and de-duplicated by OCID; `parcial` is true unless as many distinct processes as `total_en_fuente` were collected (a rate-limited or slow source can leave it short; `solicitudes` counts the calls). Processes without an amount are counted but add nothing (`procesos_con_monto`). Supplier names are only present on some search rows. A page that fails is listed in `paginas_fallidas`. For one process's full record use get_contrato_info(ocid). If this server has the year's prebuilt database (made by hand with scripts/build_sercop_db.py from the Open Contracting registry's OCDS bulk file) and `query` is empty, the summary comes from it instead (`origen: archivo_anual`): every process in the file, no 300 cap, buyers grouped by RUC (a 13-digit RUC also works as `comprador`), awarded amounts only. It is as old as `archivo_actualizado`, and the file misses whole months in some years, listed in `cobertura` and marked `parcial`.",
+    "description": "Summarize one buyer's SERCOP procurement in a year: process count, total amount, by type and month, top suppliers and largest processes. Reads up to 300 processes, or a prebuilt yearly file if installed; says when partial.",
+    "summary": "Summarize the public procurement of one buyer (institution) in a year, from SERCOP's OCDS open data. Pages through the same search search_contratos uses, filtered by buyer, and totals what it reads: number of processes, total amount (the OCDS `amount`, awarded or estimated value) and budget, split by procedure type, by month and by supplier, plus first and last dates. `comprador` is a keyword, so several institutions can match (\"agua\" matches every water utility); each is summarized on its own, largest first, top 10. `procesos_mayores` holds the five with the largest budget or amount. IESS, EPMAPS, EPMMOP and CELEC are searched by their registered name; for any other, use the name rather than the acronym. Limits: reads at most 300 processes (30 pages); past that the summary is marked `parcial` with `total_en_fuente`. SERCOP returns a different sample of rows for the same page on every call, so the pages are swept repeatedly and de-duplicated by OCID; `parcial` is true unless as many distinct processes as `total_en_fuente` were collected (a rate-limited or slow source can leave it short; `solicitudes` counts the calls). Processes without an amount are counted but add nothing (`procesos_con_monto`). Supplier names are only present on some search rows. A page that fails is listed in `paginas_fallidas`. For one process's full record use get_contrato_info(ocid). If this server has the year's prebuilt database (made by hand with scripts/build_sercop_db.py from the Open Contracting registry's OCDS bulk file) and `query` is empty, the summary comes from it instead (`origen: archivo_anual`): every process in the file, no 300 cap, buyers grouped by RUC (a 13-digit RUC also works as `comprador`), awarded amounts only. It is as old as `archivo_actualizado`, and the file misses whole months in some years, listed in `cobertura` and marked `parcial`.",
     "args_doc": {
       "comprador": "Buyer/institution keyword, min 3 chars (e.g. \"Municipio de Quito\", \"IESS\").",
       "year": "Year of the processes (2015-current). 0 = current year.",
-      "query": "Optional topic keyword (min 3 chars) to narrow the processes; empty uses the buyer keyword.",
+      "query": "Optional topic keyword (min 3 chars) to narrow the processes.",
+      "desde": "First process date, YYYY-MM-DD, inside `year`.",
+      "hasta": "Last process date, YYYY-MM-DD, inside `year`.",
       "format": "text | json"
     }
   },
@@ -2095,7 +2107,7 @@
       }
     ],
     "description": "Look up Ecuador's provinces, cantons and parroquias (rural and urban) with INEC codes, region and population. For parroquias, filter by canton and/or provincia.",
-    "summary": "Look up Ecuador DPA geography: provinces, cantons and parroquias (INEC codes). - nivel='provincia' | 'canton' | 'parroquia' | 'auto' - For parroquias, filter with canton= and/or provincia= (recommended) - Parroquias also come back as parroquias_urbanas: the urban parishes (e.g. Tarqui 090112) with codigo_parroquia_urbana, each mapped to its head parish in `codigo` (090150). Source: INEC classifier clasificador_anio (CODIFICACIÓN, sheet PARROQUIAS). - region, provincia and canton apply at every level - Canton `poblacion` is not an INEC census count: see `poblacion_nota`",
+    "summary": "Look up Ecuador DPA geography: provinces, cantons and parroquias (INEC codes). - nivel='provincia' | 'canton' | 'parroquia' | 'auto' - For parroquias, filter with canton= and/or provincia= (recommended) - Parroquias also come back as parroquias_urbanas: the urban parishes (e.g. Tarqui 090112) with codigo_parroquia_urbana, each mapped to its head parish in `codigo` (090150). Source: INEC classifier clasificador_anio (CODIFICACIÓN, sheet PARROQUIAS). - region, provincia and canton apply at every level - Canton `poblacion` and `viviendas` are the 2022 census counts (INEC)",
     "args_doc": {
       "query": "Name or code (e.g. \"Pichincha\", \"Cuenca\", \"Tumbaco\", \"170150\")",
       "region": "Optional natural region (Costa, Sierra, Amazonía, Insular)",
@@ -2859,8 +2871,8 @@
         "default": "'text'"
       }
     ],
-    "description": "Unified first-step search across CKAN datasets, organizations, gob.ec trámites and regulations, public contracts (where this server reaches them) and SGR risk events, a few hits per source. Not for INEC or BCE figures (inflation, jobs, GDP, exports): use search_inec_publicaciones or search_indicadores_bce.",
-    "summary": "Unified search across Ecuador open data, trámites, regulations, contracts and risk events. Use this as the first step for broad questions. Then drill down with get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info or search_eventos_riesgo. gob.ec has no text search, so only the first page of trámites and the first two of regulations are read here: `cobertura` says how many pages were read and whether more remain (`hay_mas`). An empty list with `hay_mas` true is not \"no results\"; use search_tramites or search_regulaciones. A section that failed carries `error`, and one that was not queried (e.g. SERCOP on a server that cannot reach it) carries `omitido`. If every queried source fails the tool errors.",
+    "description": "Unified first-step search across CKAN datasets, organizations, gob.ec trámites and regulations, public contracts (where this server reaches them) and SGR risk events, a few hits per source. Also names the tool that holds a figure (inflation, jobs, GDP, taxes, companies), which it does not read itself.",
+    "summary": "Unified search across Ecuador open data, trámites, regulations, contracts and risk events. Use this as the first step for broad questions. `herramientas_sugeridas` names the tools that hold the figure asked for, with the call to make; try those before the hits below them. Then drill down with get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info or search_eventos_riesgo. gob.ec has no text search, so only the first page of trámites and the first two of regulations are read here: `cobertura` says how many pages were read and whether more remain (`hay_mas`). An empty list with `hay_mas` true is not \"no results\"; use search_tramites or search_regulaciones. A section that failed carries `error`, and one that was not queried (e.g. SERCOP on a server that cannot reach it) carries `omitido`. If every queried source fails the tool errors.",
     "args_doc": {
       "query": "Search terms in Spanish (e.g. \"salud\", \"RUC\", \"medicinas\")",
       "limit": "Max results per section (default 5, max 10)",

@@ -4,7 +4,7 @@
     "tools": [
       {
         "name": "search_ecuador",
-        "description": "Busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos.",
+        "description": "Busca a la vez en datasets, orgs, trámites, regulaciones, contratos y riesgos, y dice qué herramienta tiene una cifra.",
         "params": [
           {
             "name": "query",
@@ -25,11 +25,11 @@
             "description": "Formato de salida: `text` (default) o `json`."
           }
         ],
-        "long_description": "Búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de Ecuador. Úsalo como primer paso para preguntas amplias. Luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo."
+        "long_description": "Búsqueda unificada en datos abiertos, trámites, regulaciones, contratos y eventos de riesgo de Ecuador. Úsalo como primer paso para preguntas amplias. Luego profundiza con get_dataset_info, query_resource_data, get_tramite_info, get_regulacion_info, get_contrato_info o search_eventos_riesgo. Si la pregunta pide una cifra (inflación, empleo, PIB, impuestos, compañías), dice primero qué herramienta la tiene y cómo llamarla."
       },
       {
         "name": "lookup_ubicacion",
-        "description": "Provincias, cantones y parroquias (código INEC, región, población).",
+        "description": "Provincias, cantones y parroquias (código INEC, región; población y viviendas del Censo 2022).",
         "params": [
           {
             "name": "query",
@@ -1014,7 +1014,19 @@
             "name": "query",
             "type": "str",
             "default": "''",
-            "description": "Palabra clave opcional del tema (mínimo 3 caracteres); vacío usa la del comprador."
+            "description": "Palabra clave opcional del tema (mínimo 3 caracteres)."
+          },
+          {
+            "name": "desde",
+            "type": "str",
+            "default": "''",
+            "description": "Primera fecha de los procesos, AAAA-MM-DD, dentro del año."
+          },
+          {
+            "name": "hasta",
+            "type": "str",
+            "default": "''",
+            "description": "Última fecha de los procesos, AAAA-MM-DD, dentro del año."
           },
           {
             "name": "format",
@@ -1023,7 +1035,7 @@
             "description": "text | json"
           }
         ],
-        "long_description": "Resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos OCDS del SERCOP. Recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount OCDS, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. Como comprador es una palabra clave, pueden coincidir varias instituciones (\"agua\" trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. Lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. Los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. Para el expediente de un proceso usa get_contrato_info. Si el operador armó el archivo anual de Open Contracting, lo usa sin tope de procesos y señala los meses que le faltan."
+        "long_description": "Resume las compras públicas de un comprador (institución) en un año, desde los datos abiertos OCDS del SERCOP. Recorre la misma búsqueda que search_contratos, filtrada por comprador, y totaliza lo leído: número de procesos, monto total (el amount OCDS, valor adjudicado o estimado) y presupuesto, por tipo de procedimiento, por mes y por proveedor, con primera y última fecha. Como comprador es una palabra clave, pueden coincidir varias instituciones (\"agua\" trae todas las empresas de agua): cada una se resume por separado, de mayor a menor monto, las 10 primeras. Lee hasta 300 procesos (30 páginas); si hay más, el resumen sale marcado parcial con total_en_fuente. Los procesos sin monto se cuentan pero no suman (procesos_con_monto) y una página que falla se lista en paginas_fallidas. Para el expediente de un proceso usa get_contrato_info. Si el operador armó el archivo anual de Open Contracting, lo usa sin tope de procesos y señala los meses que le faltan. Incluye los cinco procesos mayores de cada comprador."
       }
     ]
   },
