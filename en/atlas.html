@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference – EcuDataMCP</title>
-<meta name="description" content="EcuDataMCP&#39;s 108 tools, with a full description and a direct link to each one.">
+<meta name="description" content="EcuDataMCP&#39;s 109 tools, with a full description and a direct link to each one.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Reference – EcuDataMCP">
-<meta property="og:description" content="EcuDataMCP&#39;s 108 tools, with a full description and a direct link to each one.">
+<meta property="og:description" content="EcuDataMCP&#39;s 109 tools, with a full description and a direct link to each one.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -78,13 +78,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Reference</p>
-<h1>All <span class="accent">108 tools</span>, one by one.</h1>
+<h1>All <span class="accent">109 tools</span>, one by one.</h1>
 <p class="hero-sub">Find a tool by name, source, or task. Open only the group and detail you need.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filter by name or keyword…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">108 tools · open a group to see its details.</p>
+<p id="atlas-result-count">109 tools · open a group to see its details.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expand groups</button>
 <button type="button" data-atlas-action="close">Collapse groups</button>
@@ -1542,7 +1542,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">INEC: statistics, BIINEC, and census<span class="tag">7</span></span>
+<span class="atlas-category-title">INEC: statistics, BIINEC, and census<span class="tag">8</span></span>
 <span class="atlas-category-action">Show</span>
 </summary>
 <div class="atlas-category-tools">
@@ -1636,6 +1636,32 @@
 <tr><td><code>periodo</code></td><td><code>str</code></td><td><code>empty</code></td><td>Last month, AAAA-MM; default the latest published.</td></tr>
 
 <tr><td><code>desde</code></td><td><code>str</code></td><td><code>empty</code></td><td>First month, AAAA-MM, from 2025-07; default 12 months before periodo.</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-ipc_valores_reales" data-search="ipc_valores_reales real values: puts dollar amounts from several periods in constant dollars of one, with inec's cpi, and separates the real change from inflation. puts dollar amounts of different periods at the prices of one: real amount = nominal amount × cpi of the chosen period / cpi of the amount's own period. the cpi of a year or quarter is the average of its months, all of which must be published. before july 2026 it uses inec's spliced series, so a comparison can cross the change of base. the national cpi starts in january 2000, with the dollar: earlier amounts were in sucres and are refused. cities and regions start in 2005, and santo domingo in 2015. the tool does not check the amounts it is given. montos nominal amount by period, e.g. {&quot;2015&quot;: 354, &quot;2025&quot;: 470}. periods are aaaa, aaaa-mm or a quarter aaaa-t1. precios_de period whose prices to use, or &quot;ultimo&quot; for the last month published; default the last period of montos. ciudad whose prices to use: one of 9 cities, a region or nacional (default). format text | json">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">ipc_valores_reales</code>
+<span class="atlas-tool-desc">Real values: puts dollar amounts from several periods in constant dollars of one, with INEC&#39;s CPI, and separates the real change from inflation.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Puts dollar amounts of different periods at the prices of one: real amount = nominal amount × CPI of the chosen period / CPI of the amount&#39;s own period. The CPI of a year or quarter is the average of its months, all of which must be published. Before July 2026 it uses INEC&#39;s spliced series, so a comparison can cross the change of base. The national CPI starts in January 2000, with the dollar: earlier amounts were in sucres and are refused. Cities and regions start in 2005, and Santo Domingo in 2015. The tool does not check the amounts it is given.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+
+<tr><td><code>montos</code></td><td><code>dict[str, float]</code></td><td><code>required</code></td><td>Nominal amount by period, e.g. {&#34;2015&#34;: 354, &#34;2025&#34;: 470}. Periods are AAAA, AAAA-MM or a quarter AAAA-T1.</td></tr>
+
+<tr><td><code>precios_de</code></td><td><code>str</code></td><td><code>empty</code></td><td>Period whose prices to use, or &#34;ultimo&#34; for the last month published; default the last period of montos.</td></tr>
+
+<tr><td><code>ciudad</code></td><td><code>Ciudad</code></td><td><code>nacional</code></td><td>Whose prices to use: one of 9 cities, a region or nacional (default).</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
@@ -3329,7 +3355,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "No results.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " match" + (count === 1 ? "es" : "") + "."
-      : "108 tools · open a group to see its details.";
+      : "109 tools · open a group to see its details.";
   }
 
   function applyFilter(query) {

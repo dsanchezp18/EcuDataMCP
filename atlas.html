@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Referencia – EcuDataMCP</title>
-<meta name="description" content="Los 108 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta name="description" content="Los 109 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Referencia – EcuDataMCP">
-<meta property="og:description" content="Los 108 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta property="og:description" content="Los 109 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">
@@ -78,13 +78,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Referencia</p>
-<h1>Los <span class="accent">108 tools</span>, uno por uno.</h1>
+<h1>Los <span class="accent">109 tools</span>, uno por uno.</h1>
 <p class="hero-sub">Encuentra un tool por nombre, fuente o tarea. Abre solo el grupo y el detalle que necesitas.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filtrar por nombre o palabra clave…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">108 tools · abre un grupo para ver sus detalles.</p>
+<p id="atlas-result-count">109 tools · abre un grupo para ver sus detalles.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expandir grupos</button>
 <button type="button" data-atlas-action="close">Cerrar grupos</button>
@@ -1542,7 +1542,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">INEC: estadísticas, BIINEC y censo<span class="tag">7</span></span>
+<span class="atlas-category-title">INEC: estadísticas, BIINEC y censo<span class="tag">8</span></span>
 <span class="atlas-category-action">Mostrar</span>
 </summary>
 <div class="atlas-category-tools">
@@ -1636,6 +1636,32 @@
 <tr><td><code>periodo</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Último mes, AAAA-MM; por defecto, el último publicado.</td></tr>
 
 <tr><td><code>desde</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Primer mes, AAAA-MM, desde 2025-07; por defecto, 12 meses antes de periodo.</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-ipc_valores_reales" data-search="ipc_valores_reales valores reales: convierte montos en dólares de varios periodos a dólares constantes de uno, con el ipc del inec, y separa el cambio real de la inflación. lleva montos en dólares de distintos periodos a los precios de uno solo: monto real = monto nominal × ipc del periodo elegido / ipc del periodo del monto. el ipc de un año o trimestre es el promedio de sus meses, y todos deben estar publicados. antes de julio de 2026 usa la serie empalmada del inec, así que la comparación puede cruzar el cambio de base. el ipc nacional empieza en enero de 2000, con el dólar: los montos anteriores estaban en sucres y se rechazan. las ciudades y regiones empiezan en 2005, y santo domingo en 2015. la herramienta no comprueba los montos que recibe. montos monto nominal por periodo, p. ej. {&quot;2015&quot;: 354, &quot;2025&quot;: 470}. los periodos son aaaa, aaaa-mm o un trimestre aaaa-t1. precios_de periodo cuyos precios se usan, o &quot;ultimo&quot; para el último mes publicado; por defecto, el último periodo de montos. ciudad de dónde son los precios: una de las 9 ciudades, una región o nacional (default). format text | json">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">ipc_valores_reales</code>
+<span class="atlas-tool-desc">Valores reales: convierte montos en dólares de varios periodos a dólares constantes de uno, con el IPC del INEC, y separa el cambio real de la inflación.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Lleva montos en dólares de distintos periodos a los precios de uno solo: monto real = monto nominal × IPC del periodo elegido / IPC del periodo del monto. El IPC de un año o trimestre es el promedio de sus meses, y todos deben estar publicados. Antes de julio de 2026 usa la serie empalmada del INEC, así que la comparación puede cruzar el cambio de base. El IPC nacional empieza en enero de 2000, con el dólar: los montos anteriores estaban en sucres y se rechazan. Las ciudades y regiones empiezan en 2005, y Santo Domingo en 2015. La herramienta no comprueba los montos que recibe.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
+<tbody>
+
+<tr><td><code>montos</code></td><td><code>dict[str, float]</code></td><td><code>requerido</code></td><td>Monto nominal por periodo, p. ej. {&#34;2015&#34;: 354, &#34;2025&#34;: 470}. Los periodos son AAAA, AAAA-MM o un trimestre AAAA-T1.</td></tr>
+
+<tr><td><code>precios_de</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Periodo cuyos precios se usan, o &#34;ultimo&#34; para el último mes publicado; por defecto, el último periodo de montos.</td></tr>
+
+<tr><td><code>ciudad</code></td><td><code>Ciudad</code></td><td><code>nacional</code></td><td>De dónde son los precios: una de las 9 ciudades, una región o nacional (default).</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
@@ -3329,7 +3355,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " coincide" + (count === 1 ? "" : "n") + "."
-      : "108 tools · abre un grupo para ver sus detalles.";
+      : "109 tools · abre un grupo para ver sus detalles.";
   }
 
   function applyFilter(query) {
