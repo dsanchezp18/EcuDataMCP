@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference – EcuDataMCP</title>
-<meta name="description" content="EcuDataMCP&#39;s 107 tools, with a full description and a direct link to each one.">
+<meta name="description" content="EcuDataMCP&#39;s 108 tools, with a full description and a direct link to each one.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Reference – EcuDataMCP">
-<meta property="og:description" content="EcuDataMCP&#39;s 107 tools, with a full description and a direct link to each one.">
+<meta property="og:description" content="EcuDataMCP&#39;s 108 tools, with a full description and a direct link to each one.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -78,13 +78,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Reference</p>
-<h1>All <span class="accent">107 tools</span>, one by one.</h1>
+<h1>All <span class="accent">108 tools</span>, one by one.</h1>
 <p class="hero-sub">Find a tool by name, source, or task. Open only the group and detail you need.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filter by name or keyword…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">107 tools · open a group to see its details.</p>
+<p id="atlas-result-count">108 tools · open a group to see its details.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expand groups</button>
 <button type="button" data-atlas-action="close">Collapse groups</button>
@@ -98,7 +98,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">Unified entry points<span class="tag">3</span></span>
+<span class="atlas-category-title">Unified entry points<span class="tag">4</span></span>
 <span class="atlas-category-action">Show</span>
 </summary>
 <div class="atlas-category-tools">
@@ -172,6 +172,30 @@
 <tr><td><code>cifras</code></td><td><code>list[CifraCitada]</code></td><td><code>required</code></td><td>A list with every figure in the answer, up to 20: `valor` as written, `herramienta` and `argumentos` of the call that gave it and, when they apply, `periodo`, `serie`, `unidad` and `comparado_con` (when the figure is a change since another period).</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Output format: `text` (default) or `json`.</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-get_ficha_canton" data-search="get_ficha_canton joins what five official sources publish about one canton: population, formal jobs, tax collection, homicides and climate. joins what five official sources publish about one canton. `poblacion`: inhabitants and dwellings, 2022 census (inec). `empleo_formal`: employees affiliated to the iess in the latest month and a year before, and all active affiliates, which add self-employed, voluntary and unpaid home work; counted where the employer's branch is. `recaudacion`: taxes collected by the sri since january of the current year, assigned to the taxpayer's fiscal address. `homicidios`: intentional homicides by year since 2014, by canton of occurrence (inec), published months late. `clima`: rain and temperature of the last 12 months from nasa power, for a grid cell of tens of kilometres. each section gives its period, its source and its `estado`: `ok`, `sin_dato` (the source answered and does not list that canton) or `error` (it could not be read). no rates per inhabitant are calculated. canton canton name or 4-digit inec code (e.g. &quot;pedernales&quot;, &quot;1317&quot;) provincia optional province, for the names two cantons share (bolívar, olmedo) format text | json">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">get_ficha_canton</code>
+<span class="atlas-tool-desc">Joins what five official sources publish about one canton: population, formal jobs, tax collection, homicides and climate.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Joins what five official sources publish about one canton. `poblacion`: inhabitants and dwellings, 2022 census (INEC). `empleo_formal`: employees affiliated to the IESS in the latest month and a year before, and all active affiliates, which add self-employed, voluntary and unpaid home work; counted where the employer&#39;s branch is. `recaudacion`: taxes collected by the SRI since January of the current year, assigned to the taxpayer&#39;s fiscal address. `homicidios`: intentional homicides by year since 2014, by canton of occurrence (INEC), published months late. `clima`: rain and temperature of the last 12 months from NASA POWER, for a grid cell of tens of kilometres. Each section gives its period, its source and its `estado`: `ok`, `sin_dato` (the source answered and does not list that canton) or `error` (it could not be read). No rates per inhabitant are calculated.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+
+<tr><td><code>canton</code></td><td><code>str</code></td><td><code>required</code></td><td>Canton name or 4-digit INEC code (e.g. &#34;Pedernales&#34;, &#34;1317&#34;)</td></tr>
+
+<tr><td><code>provincia</code></td><td><code>str</code></td><td><code>empty</code></td><td>Optional province, for the names two cantons share (Bolívar, Olmedo)</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
 </tbody>
 </table>
@@ -3305,7 +3329,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "No results.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " match" + (count === 1 ? "es" : "") + "."
-      : "107 tools · open a group to see its details.";
+      : "108 tools · open a group to see its details.";
   }
 
   function applyFilter(query) {
