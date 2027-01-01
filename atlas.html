@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Referencia – EcuDataMCP</title>
-<meta name="description" content="Los 106 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta name="description" content="Los 107 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Referencia – EcuDataMCP">
-<meta property="og:description" content="Los 106 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta property="og:description" content="Los 107 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">
@@ -77,13 +77,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Referencia</p>
-<h1>Los <span class="accent">106 tools</span>, uno por uno.</h1>
+<h1>Los <span class="accent">107 tools</span>, uno por uno.</h1>
 <p class="hero-sub">Encuentra un tool por nombre, fuente o tarea. Abre solo el grupo y el detalle que necesitas.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filtrar por nombre o palabra clave…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">106 tools · abre un grupo para ver sus detalles.</p>
+<p id="atlas-result-count">107 tools · abre un grupo para ver sus detalles.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expandir grupos</button>
 <button type="button" data-atlas-action="close">Cerrar grupos</button>
@@ -97,7 +97,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">Entrada unificada<span class="tag">2</span></span>
+<span class="atlas-category-title">Entrada unificada<span class="tag">3</span></span>
 <span class="atlas-category-action">Mostrar</span>
 </summary>
 <div class="atlas-category-tools">
@@ -147,6 +147,28 @@
 <tr><td><code>canton</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Filtro opcional por cantón (útil para parroquias)</td></tr>
 
 <tr><td><code>nivel</code></td><td><code>Literal[&#39;auto&#39;, &#39;provincia&#39;, &#39;canton&#39;, &#39;parroquia&#39;]</code></td><td><code>auto</code></td><td>auto | provincia | canton | parroquia</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Formato de salida: `text` (default) o `json`.</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-check_answer" data-search="check_answer verifica las cifras de una respuesta antes de enviarla y dice cuáles corregir. repite las consultas que dieron las cifras y busca cada una por período y serie. devuelve los problemas con su corrección (otro valor, otro período, otra serie, escala o unidad), las cifras que no pudo comprobar, los avisos (hay un dato más reciente, es una proyección) y las confirmadas. compara con la precisión escrita: 41,3 vale entre 41,25 y 41,35. en un pdf solo ata la cifra a las palabras que la acompañan y no lee gráficos. no juzga si la serie elegida es la que pide la pregunta. cifras una lista con cada cifra de la respuesta, hasta 20: `valor` como está escrito, `herramienta` y `argumentos` de la consulta que la dio, y si aplica `periodo`, `serie`, `unidad` y `comparado_con` (cuando la cifra es un cambio desde otro período). format formato de salida: `text` (default) o `json`.">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">check_answer</code>
+<span class="atlas-tool-desc">Verifica las cifras de una respuesta antes de enviarla y dice cuáles corregir.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Repite las consultas que dieron las cifras y busca cada una por período y serie. Devuelve los problemas con su corrección (otro valor, otro período, otra serie, escala o unidad), las cifras que no pudo comprobar, los avisos (hay un dato más reciente, es una proyección) y las confirmadas. Compara con la precisión escrita: 41,3 vale entre 41,25 y 41,35. En un PDF solo ata la cifra a las palabras que la acompañan y no lee gráficos. No juzga si la serie elegida es la que pide la pregunta.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
+<tbody>
+
+<tr><td><code>cifras</code></td><td><code>list[CifraCitada]</code></td><td><code>requerido</code></td><td>Una lista con cada cifra de la respuesta, hasta 20: `valor` como está escrito, `herramienta` y `argumentos` de la consulta que la dio, y si aplica `periodo`, `serie`, `unidad` y `comparado_con` (cuando la cifra es un cambio desde otro período).</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Formato de salida: `text` (default) o `json`.</td></tr>
 
@@ -3282,7 +3304,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " coincide" + (count === 1 ? "" : "n") + "."
-      : "106 tools · abre un grupo para ver sus detalles.";
+      : "107 tools · abre un grupo para ver sus detalles.";
   }
 
   function applyFilter(query) {

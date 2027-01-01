@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference – EcuDataMCP</title>
-<meta name="description" content="EcuDataMCP&#39;s 106 tools, with a full description and a direct link to each one.">
+<meta name="description" content="EcuDataMCP&#39;s 107 tools, with a full description and a direct link to each one.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Reference – EcuDataMCP">
-<meta property="og:description" content="EcuDataMCP&#39;s 106 tools, with a full description and a direct link to each one.">
+<meta property="og:description" content="EcuDataMCP&#39;s 107 tools, with a full description and a direct link to each one.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -77,13 +77,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Reference</p>
-<h1>All <span class="accent">106 tools</span>, one by one.</h1>
+<h1>All <span class="accent">107 tools</span>, one by one.</h1>
 <p class="hero-sub">Find a tool by name, source, or task. Open only the group and detail you need.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filter by name or keyword…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">106 tools · open a group to see its details.</p>
+<p id="atlas-result-count">107 tools · open a group to see its details.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expand groups</button>
 <button type="button" data-atlas-action="close">Collapse groups</button>
@@ -97,7 +97,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">Unified entry points<span class="tag">2</span></span>
+<span class="atlas-category-title">Unified entry points<span class="tag">3</span></span>
 <span class="atlas-category-action">Show</span>
 </summary>
 <div class="atlas-category-tools">
@@ -147,6 +147,28 @@
 <tr><td><code>canton</code></td><td><code>str</code></td><td><code>empty</code></td><td>Optional canton filter (useful for parroquias)</td></tr>
 
 <tr><td><code>nivel</code></td><td><code>Literal[&#39;auto&#39;, &#39;provincia&#39;, &#39;canton&#39;, &#39;parroquia&#39;]</code></td><td><code>auto</code></td><td>auto | provincia | canton | parroquia</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Output format: `text` (default) or `json`.</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-check_answer" data-search="check_answer checks the figures of an answer before it is sent and says which ones to correct. runs the calls that gave the figures again and looks each one up by period and series. returns the problems with their fix (another value, period, series, scale or unit), the figures it could not check, notices (newer data, a projection) and the confirmed ones. it compares at the precision written: 41.3 is anything from 41.25 to 41.35. in a pdf it only ties a figure to the words next to it and does not read charts. it does not judge whether the series is the one the question asks for. cifras a list with every figure in the answer, up to 20: `valor` as written, `herramienta` and `argumentos` of the call that gave it and, when they apply, `periodo`, `serie`, `unidad` and `comparado_con` (when the figure is a change since another period). format output format: `text` (default) or `json`.">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">check_answer</code>
+<span class="atlas-tool-desc">Checks the figures of an answer before it is sent and says which ones to correct.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Runs the calls that gave the figures again and looks each one up by period and series. Returns the problems with their fix (another value, period, series, scale or unit), the figures it could not check, notices (newer data, a projection) and the confirmed ones. It compares at the precision written: 41.3 is anything from 41.25 to 41.35. In a PDF it only ties a figure to the words next to it and does not read charts. It does not judge whether the series is the one the question asks for.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+
+<tr><td><code>cifras</code></td><td><code>list[CifraCitada]</code></td><td><code>required</code></td><td>A list with every figure in the answer, up to 20: `valor` as written, `herramienta` and `argumentos` of the call that gave it and, when they apply, `periodo`, `serie`, `unidad` and `comparado_con` (when the figure is a change since another period).</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>Output format: `text` (default) or `json`.</td></tr>
 
@@ -3282,7 +3304,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "No results.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " match" + (count === 1 ? "es" : "") + "."
-      : "106 tools · open a group to see its details.";
+      : "107 tools · open a group to see its details.";
   }
 
   function applyFilter(query) {
