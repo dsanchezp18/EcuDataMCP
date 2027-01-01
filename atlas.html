@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Referencia – EcuDataMCP</title>
-<meta name="description" content="Los 104 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta name="description" content="Los 106 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="es" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <link rel="alternate" hreflang="en" href="https://dweskz.github.io/EcuDataMCP/en/atlas.html">
 <link rel="alternate" hreflang="x-default" href="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:title" content="Referencia – EcuDataMCP">
-<meta property="og:description" content="Los 104 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
+<meta property="og:description" content="Los 106 tools de EcuDataMCP, con descripción completa y enlace directo a cada uno.">
 <meta property="og:url" content="https://dweskz.github.io/EcuDataMCP/atlas.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_EC">
@@ -22,10 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=b7cca18513">
+<link rel="stylesheet" href="assets/site.css?v=941de678ed">
 
-<link rel="stylesheet" href="assets/atlas.css?v=b7cca18513">
-
+<link rel="stylesheet" href="assets/atlas.css?v=941de678ed">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -78,13 +77,13 @@
 <section class="landing hero">
 <div class="container-page">
 <p class="kicker">Referencia</p>
-<h1>Los <span class="accent">104 tools</span>, uno por uno.</h1>
+<h1>Los <span class="accent">106 tools</span>, uno por uno.</h1>
 <p class="hero-sub">Encuentra un tool por nombre, fuente o tarea. Abre solo el grupo y el detalle que necesitas.</p>
 <div class="atlas-filter-wrap">
 <input type="text" id="atlas-filter" class="atlas-filter" placeholder="Filtrar por nombre o palabra clave…" autocomplete="off">
 </div>
 <div class="atlas-toolbar" aria-live="polite">
-<p id="atlas-result-count">104 tools · abre un grupo para ver sus detalles.</p>
+<p id="atlas-result-count">106 tools · abre un grupo para ver sus detalles.</p>
 <div class="atlas-actions">
 <button type="button" data-atlas-action="open">Expandir grupos</button>
 <button type="button" data-atlas-action="close">Cerrar grupos</button>
@@ -1496,7 +1495,7 @@
 
 <details class="atlas-category">
 <summary class="atlas-category-summary">
-<span class="atlas-category-title">INEC: estadísticas, BIINEC y censo<span class="tag">5</span></span>
+<span class="atlas-category-title">INEC: estadísticas, BIINEC y censo<span class="tag">7</span></span>
 <span class="atlas-category-action">Mostrar</span>
 </summary>
 <div class="atlas-category-tools">
@@ -1538,6 +1537,58 @@
 <tbody>
 
 <tr><td><code>post</code></td><td><code>str</code></td><td><code>requerido</code></td><td>El &#34;id&#34; numérico de search_inec_publicaciones, o la URL completa de la publicación en ecuadorencifras.gob.ec.</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-ipc_ponderaciones" data-search="ipc_ponderaciones canasta del ipc del inec por división o grupo: ponderación oficial, último índice y variación en 12 meses, nacional o en 9 ciudades. ponderaciones e índices de precios de la canasta del ipc (base julio 2025 - junio 2026 = 100). las ponderaciones salen de la enighur 2024-2025, son porcentajes de la canasta del lugar elegido y están a precios del año base. la variación en 12 meses usa las series empalmadas del inec antes de julio de 2026. ciudad una de las 9 ciudades, una región o nacional (default). nivel division (13) o grupo (43, p. ej. 041 alquiler). format text | json">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">ipc_ponderaciones</code>
+<span class="atlas-tool-desc">Canasta del IPC del INEC por división o grupo: ponderación oficial, último índice y variación en 12 meses, nacional o en 9 ciudades.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Ponderaciones e índices de precios de la canasta del IPC (base julio 2025 - junio 2026 = 100). Las ponderaciones salen de la ENIGHUR 2024-2025, son porcentajes de la canasta del lugar elegido y están a precios del año base. La variación en 12 meses usa las series empalmadas del INEC antes de julio de 2026.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
+<tbody>
+
+<tr><td><code>ciudad</code></td><td><code>Ciudad</code></td><td><code>nacional</code></td><td>Una de las 9 ciudades, una región o nacional (default).</td></tr>
+
+<tr><td><code>nivel</code></td><td><code>Literal[&#39;division&#39;, &#39;grupo&#39;]</code></td><td><code>division</code></td><td>division (13) o grupo (43, p. ej. 041 alquiler).</td></tr>
+
+<tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
+
+</tbody>
+</table>
+
+</div>
+</details>
+
+<details class="atlas-tool" id="tool-ipc_indice_personal" data-search="ipc_indice_personal inflación personal: cuánto subió el costo de lo que gasta una persona, junto a la inflación oficial. es una estimación, no una estadística oficial. inflación de la canasta de una persona u hogar comparada con el ipc oficial, con el aporte de cada rubro. el gasto se convierte en cantidades a los precios del mes final y esa canasta fija se valora en los dos meses. sin gasto usa la canasta del inec, que reproduce el índice publicado desde julio de 2026. si la comparación empieza antes, usa las series empalmadas del inec, que no suman exacto, y la respuesta dice cuánto se aleja. no incluye ahorro ni pagos de préstamos. gasto gasto por código del ipc a precios de hoy, todo mensual o todo en %, p. ej. {&quot;01&quot;: 250, &quot;041&quot;: 300, &quot;07&quot;: 80}. división o grupo, no ambos de la misma. ciudad de dónde son los precios: una de las 9 ciudades, una región o nacional (default). periodo último mes, aaaa-mm; por defecto, el último publicado. desde primer mes, aaaa-mm, desde 2025-07; por defecto, 12 meses antes de periodo. format text | json">
+<summary class="atlas-tool-summary">
+<code class="atlas-tool-name">ipc_indice_personal</code>
+<span class="atlas-tool-desc">Inflación personal: cuánto subió el costo de lo que gasta una persona, junto a la inflación oficial. Es una estimación, no una estadística oficial.</span>
+</summary>
+<div class="atlas-tool-body">
+<p class="atlas-tool-long">Inflación de la canasta de una persona u hogar comparada con el IPC oficial, con el aporte de cada rubro. El gasto se convierte en cantidades a los precios del mes final y esa canasta fija se valora en los dos meses. Sin gasto usa la canasta del INEC, que reproduce el índice publicado desde julio de 2026. Si la comparación empieza antes, usa las series empalmadas del INEC, que no suman exacto, y la respuesta dice cuánto se aleja. No incluye ahorro ni pagos de préstamos.</p>
+
+<table class="atlas-params">
+<thead><tr><th>Parámetro</th><th>Tipo</th><th>Default</th><th>Descripción</th></tr></thead>
+<tbody>
+
+<tr><td><code>gasto</code></td><td><code>dict[str, float] | None</code></td><td><code>ninguno</code></td><td>Gasto por código del IPC a precios de hoy, todo mensual o todo en %, p. ej. {&#34;01&#34;: 250, &#34;041&#34;: 300, &#34;07&#34;: 80}. División o grupo, no ambos de la misma.</td></tr>
+
+<tr><td><code>ciudad</code></td><td><code>Ciudad</code></td><td><code>nacional</code></td><td>De dónde son los precios: una de las 9 ciudades, una región o nacional (default).</td></tr>
+
+<tr><td><code>periodo</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Último mes, AAAA-MM; por defecto, el último publicado.</td></tr>
+
+<tr><td><code>desde</code></td><td><code>str</code></td><td><code>vacío</code></td><td>Primer mes, AAAA-MM, desde 2025-07; por defecto, 12 meses antes de periodo.</td></tr>
 
 <tr><td><code>format</code></td><td><code>Literal[&#39;text&#39;, &#39;json&#39;]</code></td><td><code>text</code></td><td>text | json</td></tr>
 
@@ -3182,7 +3233,6 @@
         <b>Producto</b>
         <a href="index.html#como-funciona">Cómo funciona</a>
         <a href="datos.html">Ecuador en datos</a>
-        <a href="economia.html">Monitor de la economía</a>
         <a href="fuentes.html">Fuentes</a>
         <a href="atlas.html">Referencia de tools</a>
         <a href="examples.html">Ejemplos</a>
@@ -3214,7 +3264,7 @@ window.SITE_ROOT = "";
 window.COPY_LABEL_COPIED = "¡Copiado!";
 window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
 </script>
-<script src="assets/site.js?v=b7cca18513"></script>
+<script src="assets/site.js?v=941de678ed"></script>
 
 <script>
 (function () {
@@ -3232,7 +3282,7 @@ window.SITE_SEARCH_EMPTY_LABEL = "Sin resultados.";
     var count = visibleTools().length;
     resultCount.textContent = query
       ? count + " tool" + (count === 1 ? "" : "s") + " coincide" + (count === 1 ? "" : "n") + "."
-      : "104 tools · abre un grupo para ver sus detalles.";
+      : "106 tools · abre un grupo para ver sus detalles.";
   }
 
   function applyFilter(query) {
